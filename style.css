@@ -1,0 +1,1689 @@
+/* ========================================
+   ROOT VARIABLES
+======================================== */
+
+:root {
+    --primary: #7B8CDE;
+    --secondary: #C0E6DE;
+    --dark: #30364D;
+    --white: #FFFFFF;
+    --soft-white: #F8FBFA;
+    --text: #34384A;
+
+    --shadow:
+        0 20px 50px rgba(48, 54, 77, 0.12);
+}
+
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: var(--text);
+    background: var(--soft-white);
+    overflow-x: hidden;
+    width: 100%;
+}
+
+
+/* ========================================
+   FLOATING HEARTS
+======================================== */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: #7B8CDE;
+    opacity: 1;
+    font-size: 40px;
+    font-weight: 600;
+    animation: floatingHeart 10s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 25%;
+    animation-delay: 3s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 40%;
+    animation-delay: 6s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 55%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 70%;
+    animation-delay: 8s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 82%;
+    animation-delay: 5s;
+}
+
+.floating-hearts span:nth-child(7) {
+    left: 92%;
+    animation-delay: 10s;
+}
+
+@keyframes floatingHeart {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(0.8);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            rotate(360deg)
+            scale(1.2);
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero-section {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    text-align: center;
+
+    padding:
+        80px 20px 100px;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(123, 140, 222, 0.5),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(192, 230, 222, 0.8),
+            transparent 40%
+        ),
+
+        var(--soft-white);
+}
+
+
+.hero-content {
+    width: 100%;
+    max-width: 900px;
+
+    animation:
+        heroAppear 1.5s ease forwards;
+}
+
+
+.small-heading {
+    color: var(--primary);
+
+    font-size: 14px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    margin-top: 20px;
+}
+
+
+.hero-section h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(55px, 8vw, 120px);
+    line-height: 0.9;
+    font-weight: 600;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+.hero-section h1 span {
+    display: block;
+    color: var(--primary);
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.maha {
+    margin-top: 20px;
+}
+
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 35px;
+
+    left: 20px;
+    right: 20px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: #212432;
+}
+
+
+.scroll-indicator span {
+    display: block;
+
+    margin-top: 10px;
+
+    animation:
+        scrollBounce 1.5s infinite;
+}
+
+
+@keyframes scrollBounce {
+
+    0%, 100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(8px);
+    }
+}
+
+
+@keyframes heroAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* ========================================
+   GENERAL SECTIONS
+======================================== */
+
+.letter-section,
+.reasons-section,
+.journey-section {
+    padding:
+        130px 7%;
+}
+
+
+.letter-section {
+    background:
+        var(--secondary);
+}
+
+
+.section-heading {
+    text-align: center;
+
+    max-width: 750px;
+
+    margin:
+        0 auto 80px;
+}
+
+
+.section-small-title {
+    color: var(--primary);
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+.section-heading h2 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(50px, 7vw, 90px);
+
+    color: var(--dark);
+
+    line-height: 1;
+}
+
+
+.heading-line {
+    width: 70px;
+
+    height: 3px;
+
+    background:
+        var(--primary);
+
+    margin:
+        25px auto;
+
+    border-radius: 10px;
+}
+
+
+.section-description {
+    color: #626878;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   LETTER
+======================================== */
+
+.letter-container {
+    width: 100%;
+    max-width: 900px;
+
+    margin:
+        auto;
+}
+
+
+.letter-card {
+    position: relative;
+
+    width: 100%;
+
+    background:
+        rgba(255, 255, 255, 0.8);
+
+    padding:
+        50px 60px;
+
+    margin-bottom:
+        30px;
+
+    border-radius:
+        25px;
+
+    box-shadow:
+        var(--shadow);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.8);
+}
+
+
+.letter-card p {
+    line-height: 2;
+
+    font-size: 16px;
+
+    color:
+        #555A6B;
+
+    overflow-wrap:
+        anywhere;
+}
+
+
+.letter-number {
+    color:
+        var(--primary);
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        30px;
+
+    opacity:
+        0.6;
+}
+
+
+/* ========================================
+   REASONS
+======================================== */
+
+.reasons-section {
+    background:
+        var(--soft-white);
+}
+
+
+.reason-counter {
+    text-align:
+        center;
+
+    margin-bottom:
+        60px;
+}
+
+
+.reason-counter span {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        70px;
+
+    color:
+        var(--primary);
+
+    font-weight:
+        600;
+}
+
+
+.reason-counter small {
+    font-size:
+        16px;
+
+    color:
+        #777B8A;
+}
+
+
+.reasons-grid {
+    width: 100%;
+    max-width: 1200px;
+
+    margin:
+        auto;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        20px;
+}
+
+
+.reason-card {
+    background:
+        white;
+
+    padding:
+        30px;
+
+    min-height:
+        150px;
+
+    border-radius:
+        20px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(48, 54, 77, 0.06);
+
+    transition:
+        0.4s ease;
+
+    border:
+        1px solid
+        rgba(123, 140, 222, 0.08);
+}
+
+
+.reason-card:hover {
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 20px 40px
+        rgba(123, 140, 222, 0.15);
+}
+
+
+.reason-number {
+    color:
+        var(--primary);
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        2px;
+
+    margin-bottom:
+        15px;
+}
+
+
+.reason-card p {
+    line-height:
+        1.7;
+
+    color:
+        #555A6B;
+
+    overflow-wrap:
+        anywhere;
+}
+
+
+.reasons-end {
+    text-align:
+        center;
+
+    margin-top:
+        100px;
+}
+
+
+.reasons-end p {
+    color:
+        #777B8A;
+}
+
+
+.reasons-end h3 {
+    margin-top:
+        15px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        45px;
+
+    color:
+        var(--primary);
+}
+
+
+/* ========================================
+   JOURNEY
+======================================== */
+
+.journey-section {
+    background:
+        var(--secondary);
+}
+
+
+.timeline {
+    position:
+        relative;
+
+    width:
+        100%;
+
+    max-width:
+        900px;
+
+    margin:
+        auto;
+}
+
+
+.timeline::before {
+    content:
+        "";
+
+    position:
+        absolute;
+
+    left:
+        50%;
+
+    top:
+        0;
+
+    bottom:
+        0;
+
+    width:
+        2px;
+
+    background:
+        rgba(123, 140, 222, 0.4);
+
+    transform:
+        translateX(-50%);
+}
+
+
+.timeline-item {
+    position:
+        relative;
+
+    width:
+        50%;
+
+    padding:
+        20px 50px;
+
+    margin-bottom:
+        70px;
+}
+
+
+.timeline-item:nth-child(odd) {
+    left:
+        0;
+
+    text-align:
+        right;
+}
+
+
+.timeline-item:nth-child(even) {
+    left:
+        50%;
+}
+
+
+.timeline-dot {
+    position:
+        absolute;
+
+    top:
+        20px;
+
+    width:
+        45px;
+
+    height:
+        45px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--primary);
+
+    color:
+        white;
+
+    box-shadow:
+        0 0 0 8px
+        rgba(123, 140, 222, 0.15);
+}
+
+
+.timeline-item:nth-child(odd)
+.timeline-dot {
+    right:
+        -22px;
+}
+
+
+.timeline-item:nth-child(even)
+.timeline-dot {
+    left:
+        -22px;
+}
+
+
+.timeline-content {
+    background:
+        rgba(255, 255, 255, 0.75);
+
+    padding:
+        35px;
+
+    border-radius:
+        25px;
+
+    box-shadow:
+        var(--shadow);
+
+    overflow-wrap:
+        anywhere;
+}
+
+
+.timeline-content span {
+    color:
+        var(--primary);
+
+    font-size:
+        12px;
+
+    letter-spacing:
+        2px;
+
+    text-transform:
+        uppercase;
+}
+
+
+.timeline-content h3 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        32px;
+
+    margin:
+        12px 0;
+
+    color:
+        var(--dark);
+}
+
+
+.timeline-content p {
+    line-height:
+        1.8;
+
+    color:
+        #626878;
+
+    overflow-wrap:
+        anywhere;
+}
+
+
+/* ========================================
+   I LOVE YOU 3000
+======================================== */
+
+.love3000-section {
+    min-height:
+        100vh;
+
+    min-height:
+        100svh;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    text-align:
+        center;
+
+    padding:
+        100px 20px;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(192, 230, 222, 0.8),
+            transparent 60%
+        ),
+
+        var(--primary);
+
+    color:
+        white;
+}
+
+
+.love3000-content {
+    width:
+        100%;
+
+    max-width:
+        1000px;
+}
+
+
+.final-small-text {
+    letter-spacing:
+        5px;
+
+    text-transform:
+        uppercase;
+
+    font-size:
+        13px;
+
+    margin-bottom:
+        30px;
+}
+
+
+.love3000-section h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(55px, 10vw, 150px);
+    line-height: 0.9;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+.number-3000 {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        clamp(120px, 22vw, 330px);
+
+    line-height:
+        0.9;
+
+    font-weight:
+        700;
+
+    color:
+        var(--secondary);
+
+    text-shadow:
+        0 10px 40px
+        rgba(48, 54, 77, 0.15);
+}
+
+
+.final-message {
+    max-width:
+        650px;
+
+    margin:
+        50px auto;
+
+    line-height:
+        2;
+
+    font-size:
+        16px;
+}
+
+
+.final-heart {
+    font-size:
+        70px;
+
+    animation:
+        heartBeat 1.5s infinite;
+}
+
+
+.forever-text {
+    margin-top:
+        30px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size:
+        40px;
+}
+
+
+@keyframes heartBeat {
+
+    0%, 100% {
+        transform:
+            scale(1);
+    }
+
+    50% {
+        transform:
+            scale(1.2);
+    }
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    padding:
+        35px 20px;
+
+    text-align:
+        center;
+
+    background:
+        var(--dark);
+
+    color:
+        white;
+
+    font-size:
+        13px;
+}
+
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+.reveal {
+    opacity:
+        0;
+
+    transform:
+        translateY(50px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+
+.reveal.active {
+    opacity:
+        1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 800px) {
+
+    .hero-section {
+        padding:
+            80px 25px 100px;
+    }
+
+
+    .hero-section h1 {
+        font-size:
+            70px;
+    }
+
+
+    .letter-section,
+    .reasons-section,
+    .journey-section {
+        padding:
+            100px 25px;
+    }
+
+
+    .letter-card {
+        padding:
+            35px 25px;
+    }
+
+
+    .reasons-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .timeline::before {
+        left:
+            20px;
+    }
+
+
+    .timeline-item {
+        width:
+            100%;
+
+        left:
+            0 !important;
+
+        padding:
+            20px 0 20px 65px;
+
+        text-align:
+            left !important;
+    }
+
+
+    .timeline-item
+    .timeline-dot {
+        left:
+            -2px !important;
+
+        right:
+            auto;
+
+        width:
+            40px;
+
+        height:
+            40px;
+    }
+
+
+    .timeline-content h3 {
+        font-size:
+            28px;
+    }
+
+
+    .number-3000 {
+        font-size:
+            150px;
+    }
+}
+
+
+/* ========================================
+   OPPO A5 (2020)
+   SCREEN: 720 x 1600
+======================================== */
+
+@media (max-width: 500px) {
+
+    /* -----------------------------
+       HERO
+    ----------------------------- */
+
+    .hero-section {
+        min-height:
+            100svh;
+
+        height:
+            100svh;
+
+        padding:
+            40px 15px 80px;
+
+        overflow:
+            hidden;
+    }
+
+
+    .hero-content {
+        width:
+            100%;
+
+        max-width:
+            100%;
+
+        padding:
+            0 5px;
+    }
+
+
+    /* Happy Birthday - ONE LINE */
+
+    .hero-section h1 {
+        font-size:
+            48px;
+
+        line-height:
+            0.95;
+
+        white-space:
+            nowrap;
+    }
+
+
+    .hero-section h1 span {
+        display:
+            block;
+
+        margin-left:
+            5px;
+
+        margin-top:
+            12px;
+    }
+
+
+    .maha {
+        margin-top:
+            0;
+    }
+
+
+    .small-heading {
+        font-size:
+            10px;
+
+        letter-spacing:
+            1.8px;
+
+        margin-top:
+            22px;
+
+        line-height:
+            1.6;
+
+        white-space:
+            nowrap;
+    }
+
+
+    .scroll-indicator {
+        bottom:
+            18px;
+
+        left:
+            10px;
+
+        right:
+            10px;
+
+        font-size:
+            9px;
+
+        letter-spacing:
+            1px;
+
+        white-space:
+            nowrap;
+    }
+
+
+    .scroll-indicator span {
+        margin-top:
+            7px;
+    }
+
+
+    /* -----------------------------
+       FLOATING HEARTS
+    ----------------------------- */
+
+    .floating-hearts span {
+        font-size:
+            35px;
+    }
+
+
+    /* -----------------------------
+       GENERAL SECTIONS
+    ----------------------------- */
+
+    .letter-section,
+    .reasons-section,
+    .journey-section {
+        padding:
+            75px 15px;
+    }
+
+
+    /* -----------------------------
+       SECTION HEADINGS
+    ----------------------------- */
+
+    .section-heading {
+        width:
+            100%;
+
+        margin:
+            0 auto 50px;
+
+        overflow:
+            hidden;
+    }
+
+
+    .section-small-title {
+        font-size:
+            9px;
+
+        letter-spacing:
+            1.5px;
+
+        line-height:
+            1.7;
+
+        margin-bottom:
+            12px;
+    }
+
+
+    .section-heading h2 {
+        font-size:
+            43px;
+
+        line-height:
+            1;
+
+        white-space:
+            nowrap;
+    }
+
+
+    /* Reasons Why I Love You - ONE LINE */
+
+    #reasons .section-heading h2 {
+        font-size:
+            25px;
+
+        letter-spacing:
+            -0.5px;
+    }
+
+
+    /* Our Journey - ONE LINE */
+
+    #journey .section-heading h2 {
+        font-size:
+            45px;
+    }
+
+
+    .heading-line {
+        width:
+            55px;
+
+        height:
+            2px;
+
+        margin:
+            18px auto;
+    }
+
+
+    .section-description {
+        font-size:
+            13px;
+
+        line-height:
+            1.7;
+    }
+
+
+    /* -----------------------------
+       LOVE LETTER
+    ----------------------------- */
+
+    .letter-container {
+        width:
+            100%;
+    }
+
+
+    .letter-card {
+        width:
+            100%;
+
+        padding:
+            28px 20px;
+
+        margin-bottom:
+            20px;
+
+        border-radius:
+            18px;
+    }
+
+
+    .letter-number {
+        font-size:
+            24px;
+
+        margin-bottom:
+            12px;
+    }
+
+
+    .letter-card p {
+        font-size:
+            13px;
+
+        line-height:
+            1.85;
+
+        text-align:
+            left;
+
+        overflow-wrap:
+            anywhere;
+
+        word-break:
+            normal;
+    }
+
+
+    /* -----------------------------
+       REASONS
+    ----------------------------- */
+
+    .reason-counter {
+        margin-bottom:
+            35px;
+    }
+
+
+    .reason-counter span {
+        font-size:
+            58px;
+    }
+
+
+    .reason-counter small {
+        font-size:
+            13px;
+    }
+
+
+    .reasons-grid {
+        width:
+            100%;
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            15px;
+    }
+
+
+    .reason-card {
+        width:
+            100%;
+
+        padding:
+            22px 18px;
+
+        min-height:
+            auto;
+
+        border-radius:
+            16px;
+    }
+
+
+    .reason-number {
+        font-size:
+            10px;
+
+        margin-bottom:
+            10px;
+    }
+
+
+    .reason-card p {
+        font-size:
+            13px;
+
+        line-height:
+            1.75;
+    }
+
+
+    .reasons-end {
+        margin-top:
+            60px;
+    }
+
+
+    .reasons-end p {
+        font-size:
+            13px;
+    }
+
+
+    .reasons-end h3 {
+        font-size:
+            32px;
+
+        line-height:
+            1.2;
+    }
+
+
+    /* -----------------------------
+       JOURNEY / TIMELINE
+    ----------------------------- */
+
+    .timeline {
+        width:
+            100%;
+
+        padding:
+            0;
+
+        margin:
+            0;
+    }
+
+
+    .timeline::before {
+        left:
+            17px;
+
+        width:
+            2px;
+    }
+
+
+    .timeline-item {
+        width:
+            100%;
+
+        padding:
+            12px 0 12px 50px;
+
+        margin-bottom:
+            35px;
+
+        left:
+            0 !important;
+
+        text-align:
+            left !important;
+    }
+
+
+    .timeline-item
+    .timeline-dot {
+        left:
+            -3px !important;
+
+        right:
+            auto;
+
+        top:
+            15px;
+
+        width:
+            40px;
+
+        height:
+            40px;
+
+        font-size:
+            15px;
+
+        box-shadow:
+            0 0 0 6px
+            rgba(123, 140, 222, 0.15);
+    }
+
+
+    .timeline-content {
+        width:
+            100%;
+
+        padding:
+            22px 18px;
+
+        border-radius:
+            17px;
+    }
+
+
+    .timeline-content span {
+        font-size:
+            9px;
+
+        letter-spacing:
+            1.5px;
+    }
+
+
+    .timeline-content h3 {
+        font-size:
+            25px;
+
+        line-height:
+            1.15;
+
+        margin:
+            10px 0;
+    }
+
+
+    .timeline-content p {
+        font-size:
+            13px;
+
+        line-height:
+            1.75;
+    }
+
+
+    /* -----------------------------
+       I LOVE YOU 3000
+    ----------------------------- */
+
+    .love3000-section {
+        min-height:
+            100svh;
+
+        padding:
+            60px 15px;
+
+        overflow:
+            hidden;
+    }
+
+
+    .love3000-content {
+        width:
+            100%;
+
+        max-width:
+            100%;
+    }
+
+
+    .final-small-text {
+        font-size:
+            10px;
+
+        letter-spacing:
+            3px;
+
+        margin-bottom:
+            22px;
+    }
+
+
+    /* I LOVE YOU - ONE LINE */
+
+    .love3000-section h2 {
+        font-size:
+            52px;
+
+        line-height:
+            0.9;
+
+        white-space:
+            nowrap;
+    }
+
+
+    /* 3000 - ONE LINE */
+
+    .number-3000 {
+        font-size:
+            105px;
+
+        line-height:
+            0.9;
+
+        white-space:
+            nowrap;
+    }
+
+
+    .final-message {
+        width:
+            100%;
+
+        max-width:
+            330px;
+
+        margin:
+            30px auto;
+
+        font-size:
+            12px;
+
+        line-height:
+            1.8;
+    }
+
+
+    .final-heart {
+        font-size:
+            50px;
+    }
+
+
+    .forever-text {
+        margin-top:
+            20px;
+
+        font-size:
+            29px;
+
+        line-height:
+            1.2;
+    }
+
+
+    /* -----------------------------
+       FOOTER
+    ----------------------------- */
+
+    footer {
+        padding:
+            25px 15px;
+
+        font-size:
+            11px;
+    }
+
+}
+
+
+/* ========================================
+   VERY SMALL DEVICES
+======================================== */
+
+@media (max-width: 360px) {
+
+    .hero-section h1 {
+        font-size:
+            42px;
+    }
+
+
+    .small-heading {
+        font-size:
+            9px;
+
+        letter-spacing:
+            1.2px;
+    }
+
+
+    .section-heading h2 {
+        font-size:
+            38px;
+    }
+
+
+    #reasons .section-heading h2 {
+        font-size:
+            21px;
+    }
+
+
+    #journey .section-heading h2 {
+        font-size:
+            40px;
+    }
+
+
+    .love3000-section h2 {
+        font-size:
+            45px;
+    }
+
+
+    .number-3000 {
+        font-size:
+            90px;
+    }
+
+
+    .forever-text {
+        font-size:
+            26px;
+    }
+
+}
